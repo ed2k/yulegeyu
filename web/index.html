@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/png" href="./assets/logo.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>鱼了个鱼</title>
+    <link rel="stylesheet" href="./css/style.css" />
+  </head>
+  <body>
+    <div id="app">
+      <div class="content">
+        <!-- 首页 -->
+        <section id="indexPage" class="page hidden">
+          <h1>🐟 鱼了个鱼</h1>
+          <div class="subtitle">低配版羊了个羊小游戏，仅供消遣</div>
+          <button class="btn btn-block" data-mode="easy">简单模式</button>
+          <button class="btn btn-block" data-mode="middle">中等模式</button>
+          <button class="btn btn-block" data-mode="hard">困难模式</button>
+          <button class="btn btn-block" data-mode="lunatic">地狱模式</button>
+          <button class="btn btn-block" data-mode="sky">天狱模式</button>
+          <button class="btn btn-block" data-mode="yang">羊了个羊模式</button>
+          <button class="btn btn-block" id="btnToConfig">自定义 🔥</button>
+
+          <div class="my-ad">
+            <a href="https://github.com/liyupi/yulegeyu" target="_blank" rel="noopener noreferrer">
+              <div class="ad-box">
+                <svg class="github-icon" viewBox="64 64 896 896" width="1em" height="1em" fill="currentColor" aria-hidden="true">
+                  <path d="M511.6 76.3C264.3 76.2 64 276.4 64 523.5 64 718.9 189.3 885 363.8 946c23.5 5.9 19.9-10.8 19.9-22.2v-77.5c-135.7 15.9-141.2-73.9-150.3-88.9C215 726 171.5 718 184.5 703c30.9-15.9 62.4 4 98.9 57.9 26.4 39.1 77.9 32.5 104 26 5.7-23.5 17.9-44.5 34.7-60.8-140.6-25.2-199.2-111-199.2-213 0-49.5 16.3-95 48.3-131.7-20.4-60.5 1.9-112.3 4.9-120 58.1-5.2 118.5 41.6 123.2 45.3 33-8.9 70.7-13.6 112.9-13.6 42.4 0 80.2 4.9 113.5 13.9 11.3-8.6 67.3-48.8 121.3-43.9 2.9 7.7 24.7 58.3 5.5 118 32.4 36.8 48.9 82.7 48.9 132.3 0 102.2-59 188.1-200 212.9a127.5 127.5 0 0138.1 91v112.5c.8 9 0 17.9 15 17.9 177.1-59.7 304.6-227 304.6-424.1 0-247.2-200.4-447.3-447.5-447.3z"></path>
+                </svg>
+                代码完全开源，欢迎 star
+              </div>
+            </a>
+          </div>
+
+          <div class="footer">
+            鱼了个鱼 ©2022 by
+            <a href="https://github.com/liyupi" target="_blank" rel="noopener noreferrer">程序员鱼皮</a>
+            |
+            <a href="https://github.com/liyupi/yulegeyu" target="_blank" rel="noopener noreferrer">代码开源</a>
+          </div>
+        </section>
+
+        <!-- 游戏页 -->
+        <section id="gamePage" class="page hidden">
+          <div class="row row-between">
+            <button class="btn mb-8" id="btnGameBack">返回</button>
+            <button class="btn mb-8" id="blockCounter" type="button">块数：0 / 0</button>
+          </div>
+
+          <!-- 胜利 -->
+          <div id="winBanner" class="win-banner hidden">
+            <h2>恭喜，你赢啦！🎉</h2>
+            <img alt="程序员鱼皮" src="./assets/kunkun.png" />
+            <div class="my-ad mt-16">
+              <a href="https://github.com/liyupi/yulegeyu" target="_blank" rel="noopener noreferrer">
+                <div class="ad-box">
+                  <svg class="github-icon" viewBox="64 64 896 896" width="1em" height="1em" fill="currentColor" aria-hidden="true">
+                    <path d="M511.6 76.3C264.3 76.2 64 276.4 64 523.5 64 718.9 189.3 885 363.8 946c23.5 5.9 19.9-10.8 19.9-22.2v-77.5c-135.7 15.9-141.2-73.9-150.3-88.9C215 726 171.5 718 184.5 703c30.9-15.9 62.4 4 98.9 57.9 26.4 39.1 77.9 32.5 104 26 5.7-23.5 17.9-44.5 34.7-60.8-140.6-25.2-199.2-111-199.2-213 0-49.5 16.3-95 48.3-131.7-20.4-60.5 1.9-112.3 4.9-120 58.1-5.2 118.5 41.6 123.2 45.3 33-8.9 70.7-13.6 112.9-13.6 42.4 0 80.2 4.9 113.5 13.9 11.3-8.6 67.3-48.8 121.3-43.9 2.9 7.7 24.7 58.3 5.5 118 32.4 36.8 48.9 82.7 48.9 132.3 0 102.2-59 188.1-200 212.9a127.5 127.5 0 0138.1 91v112.5c.8 9 0 17.9 15 17.9 177.1-59.7 304.6-227 304.6-424.1 0-247.2-200.4-447.3-447.5-447.3z"></path>
+                  </svg>
+                  代码完全开源，欢迎 star
+                </div>
+              </a>
+            </div>
+          </div>
+
+          <!-- 分层选块 -->
+          <div class="row row-center">
+            <div id="levelBoard" class="level-board"></div>
+          </div>
+
+          <!-- 随机选块 -->
+          <div id="randomBoard" class="row row-between random-board"></div>
+
+          <!-- 槽位 -->
+          <div id="slotBoard" class="row row-center slot-board"></div>
+
+          <!-- 技能 -->
+          <div class="skill-board">
+            <div class="btn-space">
+              <button class="btn btn-sm" id="btnRevert">撤回</button>
+              <button class="btn btn-sm" id="btnRemove">移出</button>
+              <button class="btn btn-sm" id="btnShuffle">洗牌</button>
+              <button class="btn btn-sm" id="btnBroke">破坏</button>
+              <button class="btn btn-sm" id="btnHolyLight">圣光</button>
+              <button class="btn btn-sm" id="btnSeeRandom">透视</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 自定义配置页 -->
+        <section id="customConfigPage" class="page hidden">
+          <h2 class="config-header">
+            <span>自定义难度</span>
+            <button class="btn" id="btnConfigBack" type="button">返回</button>
+          </h2>
+          <form id="configForm" class="config-form">
+            <div class="form-item">
+              <label for="slotNum">槽容量</label>
+              <input id="slotNum" name="slotNum" type="number" min="1" required />
+            </div>
+            <div class="form-item">
+              <label for="composeNum">合成数</label>
+              <input id="composeNum" name="composeNum" type="number" min="2" required />
+            </div>
+            <div class="form-item">
+              <label for="typeNum">动物数</label>
+              <input id="typeNum" name="typeNum" type="number" min="1" required />
+            </div>
+            <div class="form-item">
+              <label for="animalStr">动物图案</label>
+              <input id="animalStr" name="animalStr" type="text" required />
+            </div>
+            <div class="form-item">
+              <label for="levelNum">总层数</label>
+              <input id="levelNum" name="levelNum" type="number" min="2" required />
+            </div>
+            <div class="form-item">
+              <label for="levelBlockNum">每层块数</label>
+              <input id="levelBlockNum" name="levelBlockNum" type="number" min="1" required />
+            </div>
+            <div class="form-item">
+              <label for="borderStep">边界收缩</label>
+              <input id="borderStep" name="borderStep" type="number" min="0" required />
+            </div>
+            <div class="form-item">
+              <label for="randomAreaNum">随机区数</label>
+              <input id="randomAreaNum" name="randomAreaNum" type="number" min="0" required />
+            </div>
+            <div class="form-item">
+              <label for="randomBlockNum">随机区块数</label>
+              <input id="randomBlockNum" name="randomBlockNum" type="number" min="0" required />
+            </div>
+            <div class="form-actions">
+              <button class="btn btn-primary btn-block mb-12" type="submit">开始</button>
+              <button class="btn btn-block mb-12" id="btnResetForm" type="button">重置</button>
+              <button class="btn btn-danger btn-block" id="btnResetConfig" type="button">还原最初配置</button>
+            </div>
+          </form>
+        </section>
+      </div>
+    </div>
+
+    <script src="./js/gameConfig.js"></script>
+    <script src="./js/store.js"></script>
+    <script src="./js/game.js"></script>
+    <script src="./js/app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,312 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial,
+    "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol",
+    "Noto Color Emoji";
+  color: rgba(0, 0, 0, 0.85);
+  font-size: 14px;
+  line-height: 1.5715;
+}
+
+h1,
+h2 {
+  margin-top: 0;
+  font-weight: 500;
+  color: rgba(0, 0, 0, 0.85);
+}
+
+h1 {
+  font-size: 2em;
+  margin-bottom: 0.5em;
+}
+
+h2 {
+  font-size: 1.5em;
+  margin-bottom: 0.5em;
+}
+
+a {
+  color: #1890ff;
+  text-decoration: none;
+}
+
+#app {
+  background: url("../assets/bg.jpeg") no-repeat center center;
+  padding: 16px 16px 50px;
+  min-height: 100vh;
+  background-size: 100% 100%;
+}
+
+.content {
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.mb-8 {
+  margin-bottom: 8px;
+}
+
+.mb-12 {
+  margin-bottom: 12px;
+}
+
+.mt-16 {
+  margin-top: 16px;
+}
+
+/* 按钮（仿 Ant Design 风格） */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 32px;
+  padding: 4px 15px;
+  font-size: 14px;
+  border-radius: 2px;
+  border: 1px solid #d9d9d9;
+  background: #fff;
+  color: rgba(0, 0, 0, 0.85);
+  cursor: pointer;
+  user-select: none;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.015);
+}
+
+.btn:hover {
+  color: #40a9ff;
+  border-color: #40a9ff;
+}
+
+.btn:active {
+  color: #096dd9;
+  border-color: #096dd9;
+}
+
+.btn-sm {
+  height: 24px;
+  padding: 0 7px;
+  font-size: 14px;
+}
+
+.btn-block {
+  width: 100%;
+  margin-bottom: 16px;
+}
+
+.btn-primary {
+  color: #fff;
+  background: #1890ff;
+  border-color: #1890ff;
+  text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.12);
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.045);
+}
+
+.btn-primary:hover {
+  color: #fff;
+  background: #40a9ff;
+  border-color: #40a9ff;
+}
+
+.btn-danger {
+  color: #ff4d4f;
+  border-color: #ff4d4f;
+  background: #fff;
+}
+
+.btn-danger:hover {
+  color: #ff7875;
+  border-color: #ff7875;
+}
+
+.btn-active {
+  color: #fff;
+  background: #1890ff;
+  border-color: #1890ff;
+}
+
+.btn-active:hover {
+  color: #fff;
+  background: #40a9ff;
+  border-color: #40a9ff;
+}
+
+/* 布局辅助 */
+.row {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.row-between {
+  justify-content: space-between;
+  align-items: center;
+}
+
+.row-center {
+  justify-content: center;
+  align-items: center;
+}
+
+/* 首页 */
+#indexPage {
+  text-align: center;
+}
+
+.subtitle {
+  margin-bottom: 16px;
+}
+
+.my-ad .ad-box {
+  background: rgba(0, 0, 0, 0.8);
+  padding: 12px;
+  color: #1890ff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.github-icon {
+  vertical-align: middle;
+}
+
+.footer {
+  background: rgba(0, 0, 0, 0.6);
+  color: #fff;
+  padding: 12px;
+  text-align: center;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+}
+
+.footer a {
+  color: #fff;
+}
+
+/* 游戏页 */
+.win-banner {
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+.win-banner img {
+  max-width: 100%;
+  height: auto;
+}
+
+.level-board {
+  position: relative;
+}
+
+.level-block {
+  position: absolute;
+}
+
+.random-board {
+  margin-top: 8px;
+}
+
+.random-area {
+  margin-top: 8px;
+}
+
+.slot-board {
+  border: 10px solid saddlebrown;
+  margin: 16px auto;
+  width: fit-content;
+  display: flex;
+  flex-wrap: nowrap;
+}
+
+.skill-board {
+  text-align: center;
+}
+
+.btn-space {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+}
+
+.block {
+  font-size: 28px;
+  width: 42px;
+  height: 42px;
+  line-height: 42px;
+  border: 1px solid #eee;
+  background: white;
+  text-align: center;
+  vertical-align: top;
+  display: inline-block;
+  user-select: none;
+  cursor: pointer;
+}
+
+.block.disabled {
+  background: grey;
+  cursor: not-allowed;
+}
+
+/* 自定义配置页 */
+.config-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.config-form .form-item {
+  display: flex;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.config-form .form-item label {
+  width: 120px;
+  flex-shrink: 0;
+  text-align: left;
+}
+
+.config-form .form-item input {
+  flex: 1;
+  height: 32px;
+  padding: 4px 11px;
+  border: 1px solid #d9d9d9;
+  border-radius: 2px;
+  background: #fff;
+  color: rgba(0, 0, 0, 0.85);
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.config-form .form-item input[type="number"] {
+  max-width: 120px;
+}
+
+.config-form .form-item input:focus {
+  border-color: #40a9ff;
+  box-shadow: 0 0 0 2px rgba(24, 144, 255, 0.2);
+}
+
+.config-form .form-actions {
+  margin-top: 24px;
+}
+
+.config-form .form-actions .btn-block {
+  margin-bottom: 12px;
+}
+
+.config-form .form-actions .btn-block:last-child {
+  margin-bottom: 0;
+}
