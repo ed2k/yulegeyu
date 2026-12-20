@@ -450,8 +450,8 @@
       currSlotNum = Math.max(0, currSlotNum - 1);
       opHistory = opHistory.filter((b) => b.id !== block.id);
 
-      block.x = Math.floor(Math.random() * (boxWidthNum - 2));
-      block.y = boxHeightNum - 2;
+      block.x = Math.floor(Math.random() * (boxWidthNum - 3));
+      block.y = boxHeightNum - 3;
       block.status = 0;
       block.lowerThanBlocks = [];
       block.higherThanBlocks = [];

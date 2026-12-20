@@ -2,14 +2,19 @@
   box-sizing: border-box;
 }
 
+html,
 body {
   margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow: hidden;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial,
     "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol",
     "Noto Color Emoji";
   color: rgba(0, 0, 0, 0.85);
   font-size: 14px;
   line-height: 1.5715;
+  overscroll-behavior: none;
 }
 
 h1,
@@ -36,14 +41,31 @@ a {
 
 #app {
   background: url("../assets/bg.jpeg") no-repeat center center;
-  padding: 16px 16px 50px;
-  min-height: 100vh;
+  padding: 12px 12px calc(12px + env(safe-area-inset-bottom, 0px));
+  height: 100vh;
+  height: 100dvh;
+  height: var(--app-height, 100dvh);
   background-size: 100% 100%;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
 }
 
 .content {
+  width: 100%;
   max-width: 480px;
+  height: 100%;
   margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.page {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
 }
 
 .hidden {
@@ -157,6 +179,9 @@ a {
 /* 首页 */
 #indexPage {
   text-align: center;
+  overflow-y: auto;
+  padding-bottom: 52px;
+  justify-content: center;
 }
 
 .subtitle {
@@ -193,18 +218,37 @@ a {
 }
 
 /* 游戏页 */
+#gamePage {
+  overflow: hidden;
+  justify-content: space-between;
+}
+
 .win-banner {
   text-align: center;
-  margin-bottom: 16px;
+  margin-bottom: 8px;
+  flex-shrink: 0;
 }
 
 .win-banner img {
   max-width: 100%;
+  max-height: 28vh;
   height: auto;
+}
+
+.level-board-wrap {
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
 }
 
 .level-board {
   position: relative;
+  flex-shrink: 0;
+  transform-origin: center center;
 }
 
 .level-block {
@@ -212,23 +256,61 @@ a {
 }
 
 .random-board {
-  margin-top: 8px;
+  margin-top: 6px;
+  flex-shrink: 0;
+  flex-wrap: nowrap;
+  gap: 8px;
 }
 
 .random-area {
-  margin-top: 8px;
+  margin-top: 0;
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  max-width: 49%;
+  scrollbar-width: none;
+}
+
+.random-area::-webkit-scrollbar {
+  display: none;
+}
+
+.random-area .block {
+  flex-shrink: 0;
+}
+
+.random-area .block.disabled {
+  margin-left: -28px;
+}
+
+.random-area.can-see .block.disabled {
+  margin-left: -14px;
+}
+
+.slot-board-wrap {
+  flex-shrink: 0;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 8px 0;
+  overflow: hidden;
 }
 
 .slot-board {
-  border: 10px solid saddlebrown;
-  margin: 16px auto;
+  border: 8px solid saddlebrown;
+  margin: 0;
   width: fit-content;
   display: flex;
   flex-wrap: nowrap;
+  flex-shrink: 0;
+  transform-origin: center center;
 }
 
 .skill-board {
   text-align: center;
+  flex-shrink: 0;
 }
 
 .btn-space {
@@ -258,6 +340,10 @@ a {
 }
 
 /* 自定义配置页 */
+#customConfigPage {
+  overflow-y: auto;
+}
+
 .config-header {
   display: flex;
   justify-content: space-between;
@@ -309,4 +395,44 @@ a {
 
 .config-form .form-actions .btn-block:last-child {
   margin-bottom: 0;
+}
+
+/* 移动端 / 矮屏自适应紧凑布局 */
+@media (max-height: 700px) {
+  #app {
+    padding: 8px 10px calc(8px + env(safe-area-inset-bottom, 0px));
+  }
+
+  #indexPage h1 {
+    font-size: 1.6em;
+    margin-bottom: 0.25em;
+  }
+
+  #indexPage .subtitle {
+    margin-bottom: 10px;
+  }
+
+  #indexPage .btn-block {
+    margin-bottom: 10px;
+  }
+
+  .mb-8 {
+    margin-bottom: 4px;
+  }
+
+  .slot-board-wrap {
+    margin: 6px 0;
+  }
+
+  .slot-board {
+    border-width: 6px;
+  }
+
+  .config-form .form-item {
+    margin-bottom: 10px;
+  }
+
+  .config-form .form-actions {
+    margin-top: 12px;
+  }
 }

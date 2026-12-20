@@ -14,8 +14,10 @@
   // 游戏页 DOM
   const blockCounterEl = document.getElementById("blockCounter");
   const winBannerEl = document.getElementById("winBanner");
+  const levelBoardWrapEl = document.getElementById("levelBoardWrap");
   const levelBoardEl = document.getElementById("levelBoard");
   const randomBoardEl = document.getElementById("randomBoard");
+  const slotBoardWrapEl = document.getElementById("slotBoardWrap");
   const slotBoardEl = document.getElementById("slotBoard");
   const btnHolyLightEl = document.getElementById("btnHolyLight");
   const btnSeeRandomEl = document.getElementById("btnSeeRandom");
@@ -43,7 +45,10 @@
     // 分层选块区
     levelBoardEl.style.width = state.widthUnit * state.boxWidthNum + "px";
     levelBoardEl.style.height = state.heightUnit * state.boxHeightNum + "px";
-    levelBoardEl.classList.toggle("hidden", state.gameStatus <= 0);
+    levelBoardWrapEl.classList.toggle(
+      "hidden",
+      state.gameStatus <= 0 || state.gameStatus === 3
+    );
     levelBoardEl.innerHTML = "";
 
     const levelFrag = document.createDocumentFragment();
@@ -71,7 +76,9 @@
     const randomFrag = document.createDocumentFragment();
     state.randomBlocksVal.forEach((randomBlockList, index) => {
       const areaDiv = document.createElement("div");
-      areaDiv.className = "random-area";
+      areaDiv.className = state.canSeeRandom
+        ? "random-area can-see"
+        : "random-area";
 
       if (randomBlockList.length > 0) {
         const topBlock = randomBlockList[0];
@@ -98,7 +105,7 @@
 
     // 槽位区
     slotBoardEl.innerHTML = "";
-    slotBoardEl.classList.toggle("hidden", state.slotAreaVal.length === 0);
+    slotBoardWrapEl.classList.toggle("hidden", state.slotAreaVal.length === 0);
     const slotFrag = document.createDocumentFragment();
     state.slotAreaVal.forEach((slotBlock) => {
       const slotEl = document.createElement("div");
@@ -107,6 +114,52 @@
       slotFrag.appendChild(slotEl);
     });
     slotBoardEl.appendChild(slotFrag);
+
+    // 根据移动端浏览器实际可视高度自适应缩放棋盘与槽位
+    fitGameLayout();
+    requestAnimationFrame(fitGameLayout);
+  }
+
+  /**
+   * 同步浏览器真实可视高度（兼容移动端 Chrome 动态地址栏）
+   */
+  function updateViewportHeight() {
+    const vh = window.visualViewport
+      ? window.visualViewport.height
+      : window.innerHeight;
+    document.documentElement.style.setProperty("--app-height", `${vh}px`);
+    fitGameLayout();
+  }
+
+  /**
+   * 自适应缩放分层棋盘和槽位，保证整页内容完整落入当前可视高度内
+   */
+  function fitGameLayout() {
+    if (pages.game.classList.contains("hidden")) {
+      return;
+    }
+
+    // 1. 槽位宽度超限时等比缩放
+    slotBoardEl.style.transform = "";
+    slotBoardWrapEl.style.height = "";
+    const slotNaturalW = slotBoardEl.offsetWidth;
+    const slotNaturalH = slotBoardEl.offsetHeight;
+    const slotAvailW = slotBoardWrapEl.clientWidth;
+    if (slotNaturalW > 0 && slotAvailW > 0 && slotNaturalW > slotAvailW) {
+      const slotScale = slotAvailW / slotNaturalW;
+      slotBoardEl.style.transform = `scale(${slotScale})`;
+      slotBoardWrapEl.style.height = `${Math.ceil(slotNaturalH * slotScale)}px`;
+    }
+
+    // 2. 分层棋盘根据剩余宽高自适应缩放
+    const boardNaturalW = levelBoardEl.offsetWidth;
+    const boardNaturalH = levelBoardEl.offsetHeight;
+    const availW = levelBoardWrapEl.clientWidth;
+    const availH = levelBoardWrapEl.clientHeight;
+    if (boardNaturalW > 0 && boardNaturalH > 0 && availW > 0 && availH > 0) {
+      const scale = Math.min(1, availW / boardNaturalW, availH / boardNaturalH);
+      levelBoardEl.style.transform = scale < 1 ? `scale(${scale})` : "";
+    }
   }
 
   /**
@@ -232,5 +285,11 @@
   });
 
   window.addEventListener("hashchange", renderRoute);
+  window.addEventListener("resize", updateViewportHeight);
+  window.addEventListener("orientationchange", updateViewportHeight);
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener("resize", updateViewportHeight);
+  }
+  updateViewportHeight();
   renderRoute();
 })(window);
