@@ -85,6 +85,7 @@
         const topEl = document.createElement("div");
         topEl.className = "block";
         topEl.dataset.id = String(topBlock.id);
+        topEl.style.zIndex = String(randomBlockList.length);
         topEl.textContent = topBlock.type;
         topEl.addEventListener("click", () => game.doClickBlock(topBlock, index));
         areaDiv.appendChild(topEl);
@@ -92,6 +93,7 @@
         for (let i = 1; i < randomBlockList.length; i++) {
           const hiddenEl = document.createElement("div");
           hiddenEl.className = "block disabled";
+          hiddenEl.style.zIndex = String(randomBlockList.length - i);
           if (state.canSeeRandom) {
             hiddenEl.textContent = randomBlockList[i].type;
           }
